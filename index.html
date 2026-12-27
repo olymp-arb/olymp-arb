@@ -108,6 +108,16 @@
     </footer>
 
     <script src="questions.js"></script>
+    <script>
+    function toggleMobileMenu() {
+        const nav = document.getElementById('mainNav');
+        const btn = document.querySelector('.menu-toggle');
+        if (!nav) return;
+        nav.classList.toggle('nav-open');
+        btn.textContent = nav.classList.contains('nav-open') ? '✕ Закрыть' : '☰ Меню';
+    }
+</script>
+
 </body>
 </html>
 
