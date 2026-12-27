@@ -741,9 +741,9 @@ const olympiadsData = {
 
 };
  // Вставьте сюда ваш ключ с web3forms.com (если используете отправку на почту)
-const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
+    const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
 
-    if (MY_KEY && MY_KEY !== "37ac198c-b79b-4c0b-9604-e0bc039a8c1f") {
+    if (MY_KEY) {
         const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
         fetch(endpoint, {
             method: "POST",
@@ -773,6 +773,7 @@ const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
             alert("❌ Запрос заблокирован браузером (проверьте AdBlock или интернет): " + err);
         });
     }
+
 const levelNames = new Array(
     { id: "1-4", label: "1–4 кл." },
     { id: "5-6", label: "5–6 кл." },
@@ -781,9 +782,10 @@ const levelNames = new Array(
     { id: "vuz", label: "ВУЗ" },
     { id: "adult", label: "🦉 ЧГК (18+)" }
 );
+
 Object.keys(olympiadsData).forEach(key => {
     const item = olympiadsData[key];
-
+    const buttonsHTML = levelNames
         .filter(lvl => item.grades[lvl.id])
         .map(lvl => `<button type="button" class="g-btn" data-grade="${lvl.id}" onclick="startOlympiad('${key}', '${lvl.id}')">${lvl.label}</button>`)
         .join('');
