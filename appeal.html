@@ -98,49 +98,52 @@
     <input type="hidden" name="access_key" value="37ac198c-b79b-4c0b-9604-e0bc039a8c1f">
     <input type="hidden" name="subject" value="Новое заявление на апелляцию — ОлимпСтарт">
 
-                <!-- Куда вернуть пользователя после успешной отправки (на страницу результатов) -->
+    <div class="user-data-box">
+        <div class="input-group">
+            <label for="appName">Фамилия и имя участника *</label>
+            <input type="text" id="appName" name="Участник" placeholder="Иванов Иван" required>
+        </div>
+        <div class="input-group">
+            <label for="appEmail">Электронная почта для ответа жюри *</label>
+            <input type="email" id="appEmail" name="Почта_для_ответа" placeholder="student@mail.ru" required>
+        </div>
+        <div class="input-group">
+            <label for="appPhone">Номер телефона для связи *</label>
+            <input type="tel" id="appPhone" name="Телефон" placeholder="+7 (999) 123-45-67" required>
+        </div>
+        <div class="input-group">
+            <label for="appSubject">Предмет олимпиады *</label>
+            <select id="appSubject" name="Предмет" required>
+                <option value="" disabled selected>Выберите дисциплину...</option>
+                <option value="История России">История России</option>
+                <option value="Математика">Математика</option>
+                <option value="Информатика">Информатика</option>
+                <option value="Футбол">Футбол</option>
+                <option value="Русский язык">Русский язык</option>
+                <option value="Биология">Биология</option>
+                <option value="География">География</option>
+                <option value="Физика">Физика</option>
+                <option value="Английский язык">Английский язык</option>
+                <option value="Искусственный интеллект">Искусственный интеллект</option>
+                <option value="Обществознание">Обществознание</option>
+                <option value="Экономика">Экономика</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="appQuestion">Номер спорного задания *</label>
+            <input type="text" id="appQuestion" name="Номер_задания" placeholder="Например: Задание № 4 (9–11 кл.)" required>
+        </div>
+        <div class="input-group">
+            <label for="appReason">Обоснование и ваш вариант ответа *</label>
+            <textarea id="appReason" name="Причина_апелляции" rows="5" placeholder="Опишите, почему ваш ответ должен быть засчитан..." required></textarea>
+        </div>
+    </div>
 
-                <div class="user-data-box">
-                    <div class="input-group">
-                        <label for="appName">Фамилия и имя участника *</label>
-                        <input type="text" id="appName" name="Участник" placeholder="Иванов Иван" required>
-                    </div>
-                    <div class="input-group">
-    <label for="appPhone">Номер телефона для связи *</label>
-    <input type="tel" id="appPhone" name="Телефон" placeholder="+7 (999) 123-45-67" required>
-</div>
+    <button type="submit" class="btn-primary btn-lg" style="width: 100%; justify-content: center;">
+        Отправить заявление в комиссию
+    </button>
+</form>
 
-                    <div class="input-group">
-                        <label for="appSubject">Предмет олимпиады *</label>
-                        <select id="appSubject" name="Предмет" required>
-                            <option value="" disabled selected>Выберите дисциплину...</option>
-                            <option value="История России">История России</option>
-                            <option value="Математика">Математика</option>
-                            <option value="Информатика">Информатика</option>
-                            <option value="Футбол">Футбол</option>
-                            <option value="Русский язык">Русский язык</option>
-                            <option value="Биология">Биология</option>
-                            <option value="География">География</option>
-                            <option value="Физика">Физика</option>
-                            <option value="Английский язык">Английский язык</option>
-                            <option value="Искусственный интеллект">Искусственный интеллект</option>
-                            <option value="Обществознание">Обществознание</option>
-                            <option value="Экономика">Экономика</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label for="appQuestion">Номер спорного задания *</label>
-                        <input type="text" id="appQuestion" name="Номер_задания" placeholder="Например: Задание № 4 (9–11 кл.)" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="appReason">Обоснование и ваш вариант ответа *</label>
-                        <textarea id="appReason" name="Причина_апелляции" rows="5" placeholder="Опишите, почему ваш ответ должен быть засчитан..." required></textarea>
-                    </div>
-                </div>
-                <button type="submit" class="btn-primary btn-lg" style="width: 100%; justify-content: center;">
-                    Отправить заявление в комиссию
-                </button>
-            </form>
 
 
                 <div id="appealSuccessBox" class="result-box" style="display: none;">
