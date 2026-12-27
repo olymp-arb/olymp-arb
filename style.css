@@ -927,3 +927,56 @@ footer {
 .tag.violet { background: #ede9fe; color: #5b21b6; }
 .tag.rose { background: #ffe4e6; color: #be123c; }
 .tag.amber { background: #fef3c7; color: #b45309; }
+/* --- Стили страницы апелляции --- */
+.appeal-layout {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.appeal-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
+
+.appeal-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    color: #0f172a;
+}
+
+.appeal-card .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.appeal-card .input-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.appeal-card input,
+.appeal-card select,
+.appeal-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.appeal-card input:focus,
+.appeal-card select:focus,
+.appeal-card textarea:focus {
+    outline: none;
+    border-color: var(--primary, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
