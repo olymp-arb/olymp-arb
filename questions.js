@@ -1,6 +1,4 @@
 function flag(code) {
-    const apiUrl = "https://web3forms.com";
-    const WEB3FORMS_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
     return '<img src="' + baseUrl + '/' + code + '.png" style="width:90px; margin-top:8px; border-radius:6px; border:1px solid #cbd5e1;">';
 }
 
@@ -741,9 +739,28 @@ const olympiadsData = {
     }
 
 };
- // Вставьте сюда ваш ключ с web3forms.com (если используете отправку на почту)
-const WEB3FORMS_KEY = "ВАШ_КЛЮЧ_WEB3FORMS";
-
+ if (WEB3FORMS_KEY !== "37ac198c-b79b-4c0b-9604-e0bc039a8c1f") {
+        const domain = "web3forms.com";
+        const path = "submit";
+        fetch("https://" + domain + "/" + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                access_key: WEB3FORMS_KEY,
+                subject: `Олимпиада (${fullSubject}): ${name} — ${scoreStr}`,
+                Участник: name,
+                Школа: school,
+                Предмет: fullSubject,
+                Результат: `${scoreStr} | ${awardStatus}`,
+                Бланк: reportLines.join('\n')
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success) alert("Ошибка отправки письма: " + data.message);
+        })
+        .catch(err => alert("Блокировка сети или AdBlock: " + err));
+    }
 // --- 1. Генерация карточек предметов ---
 const cardsGrid = document.getElementById('cardsGrid');
 const levelNames = [
