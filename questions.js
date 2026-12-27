@@ -785,11 +785,7 @@ const levelNames = new Array(
 
 Object.keys(olympiadsData).forEach(key => {
     const item = olympiadsData[key];
-    const buttonsHTML = levelNames
-        .filter(lvl => item.grades[lvl.id])
-        .map(lvl => `<button type="button" class="g-btn" data-grade="${lvl.id}" onclick="startOlympiad('${key}', '${lvl.id}')">${lvl.label}</button>`)
-        .join('');
-
+    const buttonsHTML = levelNames.filter(lvl => item.grades[lvl.id]).map(lvl => `<button type="button" class="g-btn" data-grade="${lvl.id}" onclick="startOlympiad('${key}', '${lvl.id}')">${lvl.label}</button>`).join('');
     cardsGrid.innerHTML += `
         <div class="olymp-card">
             <div class="o-top">
