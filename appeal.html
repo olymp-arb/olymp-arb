@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подача апелляции | ОлимпАрб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.jpeg">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+    <img src="logo.jpeg" alt="Логотип АРБ" class="logo-img">
+    <div>ОЛИМП<span>АРБ</span></div>
+</a>
+
+            <nav>
+                <a href="index.html">Олимпиады</a>
+                <a href="results.html">Результаты</a>
+                <a href="diploma.html">Диплом</a>
+                <a href="appeal.html" class="active">Апелляция</a>
+                <a href="index.html#catalog" class="btn-small">Участвовать</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="badge">Комиссия по проверке работ • Сезон 2026 / 2027</span>
+            <h1>Подача апелляции о несогласии с баллами</h1>
+            <p>Заявление принимается в течение 48 часов после публикации протокола. Укажите номер спорного вопроса и обоснуйте свой вариант ответа.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container appeal-layout">
+            <!-- Форма подачи заявления -->
+            <div class="appeal-card">
+                <h3>Новое заявление в жюри</h3>
+                <form id="appealForm" onsubmit="submitAppeal(event)">
+                    <div class="ctrl-group">
+                        <label>ФИО участника</label>
+                        <input type="text" id="appName" placeholder="Например: Иванов Артём" required>
+                    </div>
+
+                    <div class="ctrl-group">
+                        <label>Предмет олимпиады</label>
+                        <select id="appSubject" required>
+                            <option value="История России">История России</option>
+                            <option value="Математика">Математика и логика</option>
+                            <option value="Информатика">Информатика</option>
+                            <option value="Футбол">Футбол</option>
+                            <option value="Русский язык">Русский язык</option>
+                            <option value="Биология">Биология</option>
+                            <option value="Физика">Физика</option>
+                            <option value="География">География</option>
+                            <option value="Английский язык">Английский язык</option>
+                            <option value="Искусственный интеллект">Искусственный интеллект</option>
+                            <option value="Обществознание">Обществознание</option>
+                            <option value="Экономика">Экономика</option>
+                        </select>
+                    </div>
+
+                    <div class="ctrl-group">
+                        <label>Номер спорного задания</label>
+                        <input type="text" id="appQuestion" placeholder="Например: Задание № 3" required>
+                    </div>
+
+                    <div class="ctrl-group">
+                        <label>Обоснование (почему ваш ответ верный)</label>
+                        <textarea id="appReason" rows="4" placeholder="Опишите ход решения или приведите ссылку на правило / исторический источник..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">Отправить на рассмотрение</button>
+                </form>
+            </div>
+
+            <!-- Памятка и регламент -->
+            <div class="appeal-rules">
+                <div class="rule-box">
+                    <h4>📋 Правила рассмотрения</h4>
+                    <ul>
+                        <li>Апелляция подаётся только по конкретным заданиям олимпиады.</li>
+                        <li>Технические сбои при прохождении рассматриваются при наличии скриншота.</li>
+                        <li>Срок ответа предметной комиссии — до 24 часов с момента регистрации заявки.</li>
+                        <li>По итогам проверки баллы могут быть повышены или оставлены без изменений.</li>
+                    </ul>
+                </div>
+
+                <div class="rule-box highlight">
+                    <h4>⚖️ Контакты председателя жюри</h4>
+                    <p>По срочным вопросам работы комиссии обращайтесь на почту оргкомитета: <strong>jury@olimpstart.ru</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Реестр поданных апелляций -->
+    <section class="section bg-soft">
+        <div class="container">
+            <div class="section-head">
+                <h2>Статус поданных заявлений</h2>
+                <p>Ваше обращение появится в списке сразу после отправки формы</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>№ Заявки</th>
+                            <th>Участник</th>
+                            <th>Предмет</th>
+                            <th>Задание</th>
+                            <th>Статус проверки</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appealsTableBody">
+                        <tr>
+                            <td><strong>#1042</strong></td>
+                            <td>Соколова Дарья</td>
+                            <td>История России</td>
+                            <td>Задание № 4</td>
+                            <td><span class="status-pill approved">✅ Удовлетворена (+1 балл)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#1041</strong></td>
+                            <td>Ковалёв Максим</td>
+                            <td>Математика</td>
+                            <td>Задание № 2</td>
+                            <td><span class="status-pill rejected">❌ Отклонена (ответ неверный)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2027 Образовательный портал «ОлимпАрб». Апелляционная комиссия.</p>
+            <a href="results.html">← Вернуться к результатам</a>
+        </div>
+    </footer>
+
+    <script>
+        // Подгрузка сохранённых заявлений при открытии страницы
+        window.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('appealsTableBody');
+            const savedAppeals = JSON.parse(localStorage.getItem('olymp_appeals') || '[]');
+
+            savedAppeals.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'new-result-row';
+                tr.innerHTML = `
+                    <td><strong>#${item.id}</strong></td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.subject}</td>
+                    <td>${item.question}</td>
+                    <td><span class="status-pill pending">⏳ На рассмотрении жюри</span></td>
+                `;
+                tbody.insertBefore(tr, tbody.firstChild);
+            });
+        });
+
+        // Отправка новой апелляции
+        function submitAppeal(e) {
+                    // ВПИШИТЕ СЮДА ВАШУ ПОЧТУ (ту же, что и в index.html):
+        const JURY_EMAIL = "msolovev087@gmail.com";
+
+        function submitAppeal(e) {
+            e.preventDefault();
+            const name = document.getElementById('appName').value.trim();
+            const subject = document.getElementById('appSubject').value;
+            const question = document.getElementById('appQuestion').value.trim();
+            const reason = document.getElementById('appReason').value.trim();
+            const randomId = Math.floor(1043 + Math.random() * 900);
+
+            // Сохраняем заявление в локальную таблицу на странице
+            const savedAppeals = JSON.parse(localStorage.getItem('olymp_appeals') || '[]');
+            savedAppeals.unshift({
+                id: randomId,
+                name: name,
+                subject: subject,
+                question: question
+            });
+            localStorage.setItem('olymp_appeals', JSON.stringify(savedAppeals));
+
+            // Отправляем письмо с апелляцией на вашу почту
+            if (JURY_EMAIL !== "msolovev087@gmail.com") {
+                const url = ["https:/", "formsubmit.co", "ajax", JURY_EMAIL].join("/");
+fetch(url, {
+
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `Апелляция #${randomId} (${subject}): ${name}`,
+                        Номер_заявки: `#${randomId}`,
+                        Участник: name,
+                        Предмет: subject,
+                        Спорное_задание: question,
+                        Обоснование_участника: reason
+                    })
+                })
+                .then(() => {
+                    alert(`Заявление №${randomId} зарегистрировано и отправлено в комиссию на почту!`);
+                    location.reload();
+                })
+                .catch(() => {
+                    alert(`Заявление №${randomId} сохранено в реестре, но произошла ошибка отправки письма.`);
+                    location.reload();
+                });
+            } else {
+                alert(`Заявление №${randomId} зарегистрировано!`);
+                location.reload();
+            }
+        }
+
+        }
+    </script>
+</body>
+</html>
