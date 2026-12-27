@@ -744,7 +744,7 @@ const olympiadsData = {
 const MY_KEY = "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА";
 
     if (MY_KEY && MY_KEY !== "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА") {
-        const endpoint = "https://" + "web3forms.com" + "/" + "submit";
+        const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
         fetch(endpoint, {
             method: "POST",
             headers: {
