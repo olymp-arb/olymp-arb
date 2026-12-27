@@ -740,40 +740,9 @@ const olympiadsData = {
     }
 
 };
- // Вставьте сюда ваш ключ с web3forms.com (если используете отправку на почту)
-    const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
+const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
 
-    if (MY_KEY) {
-        const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
-        fetch(endpoint, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                access_key: MY_KEY,
-                subject: `Олимпиада (${fullSubject}): ${name} — ${scoreStr}`,
-                Участник: name,
-                Школа: school,
-                Предмет: fullSubject,
-                Результат: `${scoreStr} | ${awardStatus}`,
-                Бланк: reportLines.join('\n')
-            })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                alert("✅ Бланк ответов успешно отправлен на почту жюри!");
-            } else {
-                alert("❌ Ошибка Web3Forms: " + data.message);
-            }
-        })
-        .catch(err => {
-            alert("❌ Запрос заблокирован браузером (проверьте AdBlock или интернет): " + err);
-        });
-    }
-
+const cardsGrid = document.getElementById('cardsGrid');
 const levelNames = new Array(
     { id: "1-4", label: "1–4 кл." },
     { id: "5-6", label: "5–6 кл." },
@@ -786,6 +755,7 @@ const levelNames = new Array(
 Object.keys(olympiadsData).forEach(key => {
     const item = olympiadsData[key];
     const buttonsHTML = levelNames.filter(lvl => item.grades[lvl.id]).map(lvl => `<button type="button" class="g-btn" data-grade="${lvl.id}" onclick="startOlympiad('${key}', '${lvl.id}')">${lvl.label}</button>`).join('');
+
     cardsGrid.innerHTML += `
         <div class="olymp-card">
             <div class="o-top">
@@ -800,7 +770,7 @@ Object.keys(olympiadsData).forEach(key => {
     `;
 });
 
-const timeLimits = { "1-4": 20, "5-6": 20, "7-8": 20, "9-11": 20, "vuz": 20, "adult": 7 };
+const timeLimits = { "1-4": 20, "5-6": 20, "7-8": 25, "9-11": 35, "vuz": 35, "adult": 7 };
 let activeKey = null, activeGrade = null, timerInterval = null, timeLeftSeconds = 0;
 
 function highlightGrade(grade, btn) {
@@ -914,7 +884,7 @@ function finishQuiz() {
     const school = document.getElementById('userSchool').value.trim() || "Не указано";
 
     let autoScore = 0, autoTotal = 0;
-    let details = [], reportLines = [];
+    let details = new Array(), reportLines = new Array();
 
     questions.forEach((item, index) => {
         if (item.t === "text") {
@@ -951,12 +921,13 @@ function finishQuiz() {
     saved.unshift({ name, school, subject: fullSubject, score: scoreStr, status: awardStatus, details });
     localStorage.setItem('olymp_results', JSON.stringify(saved));
 
-    if (WEB3FORMS_KEY !== "ВАШ_КЛЮЧ") {
-        fetch("https://web3forms.com", {
+    if (MY_KEY) {
+        const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
+        fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
-                access_key: WEB3FORMS_KEY,
+                access_key: MY_KEY,
                 subject: `Олимпиада (${fullSubject}): ${name} — ${scoreStr}`,
                 Участник: name,
                 Школа: school,
@@ -964,7 +935,13 @@ function finishQuiz() {
                 Результат: `${scoreStr} | ${awardStatus}`,
                 Бланк: reportLines.join('\n')
             })
-        }).catch(err => console.error(err));
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) alert("✅ Бланк ответов успешно отправлен на ваш Gmail!");
+            else alert("❌ Ошибка Web3Forms: " + data.message);
+        })
+        .catch(err => alert("❌ Блокировка сети или AdBlock: " + err));
     }
 
     document.getElementById('quizForm').style.display = 'none';
@@ -972,3 +949,4 @@ function finishQuiz() {
     document.getElementById('resultStatus').textContent = `Статус: ${awardStatus}`;
     document.getElementById('quizResultBox').style.display = 'block';
 }
+
