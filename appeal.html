@@ -144,81 +144,54 @@
     </footer>
 
     <script>
-        // Подгрузка сохранённых заявлений при открытии страницы
-        window.addEventListener('DOMContentLoaded', () => {
-            const tbody = document.getElementById('appealsTableBody');
-            const savedAppeals = JSON.parse(localStorage.getItem('olymp_appeals') || '[]');
-
-            savedAppeals.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = 'new-result-row';
-                tr.innerHTML = `
-                    <td><strong>#${item.id}</strong></td>
-                    <td><strong>${item.name}</strong></td>
-                    <td>${item.subject}</td>
-                    <td>${item.question}</td>
-                    <td><span class="status-pill pending">⏳ На рассмотрении жюри</span></td>
-                `;
-                tbody.insertBefore(tr, tbody.firstChild);
-            });
-        });
-
-        // Отправка новой апелляции
-        function submitAppeal(e) {
-                    // ВПИШИТЕ СЮДА ВАШУ ПОЧТУ (ту же, что и в index.html):
-        const JURY_EMAIL = "msolovev087@gmail.com";
+        const APPEAL_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
 
         function submitAppeal(e) {
             e.preventDefault();
+            const btn = document.getElementById('submitAppealBtn');
+            btn.disabled = true;
+            btn.textContent = "Отправка заявления...";
+
             const name = document.getElementById('appName').value.trim();
+            const email = document.getElementById('appEmail').value.trim();
             const subject = document.getElementById('appSubject').value;
-            const question = document.getElementById('appQuestion').value.trim();
+            const questionNum = document.getElementById('appQuestion').value.trim();
             const reason = document.getElementById('appReason').value.trim();
-            const randomId = Math.floor(1043 + Math.random() * 900);
 
-            // Сохраняем заявление в локальную таблицу на странице
-            const savedAppeals = JSON.parse(localStorage.getItem('olymp_appeals') || '[]');
-            savedAppeals.unshift({
-                id: randomId,
-                name: name,
-                subject: subject,
-                question: question
+            const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
+
+            fetch(endpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    access_key: APPEAL_KEY,
+                    subject: `Апелляция (${subject}): ${name}`,
+                    Участник: name,
+                    Почта_для_ответа: email,
+                    Предмет: subject,
+                    Номер_задания: questionNum,
+                    Причина_апелляции: reason
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('appealForm').style.display = 'none';
+                    document.getElementById('appealSuccessBox').style.display = 'block';
+                } else {
+                    alert("❌ Ошибка отправки апелляции: " + data.message);
+                    btn.disabled = false;
+                    btn.textContent = "Отправить заявление в комиссию";
+                }
+            })
+            .catch(err => {
+                alert("❌ Ошибка сети (проверьте интернет или AdBlock): " + err);
+                btn.disabled = false;
+                btn.textContent = "Отправить заявление в комиссию";
             });
-            localStorage.setItem('olymp_appeals', JSON.stringify(savedAppeals));
-
-            // Отправляем письмо с апелляцией на вашу почту
-            if (JURY_EMAIL !== "msolovev087@gmail.com") {
-                const url = ["https:/", "formsubmit.co", "ajax", JURY_EMAIL].join("/");
-fetch(url, {
-
-                    method: "POST",
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        _subject: `Апелляция #${randomId} (${subject}): ${name}`,
-                        Номер_заявки: `#${randomId}`,
-                        Участник: name,
-                        Предмет: subject,
-                        Спорное_задание: question,
-                        Обоснование_участника: reason
-                    })
-                })
-                .then(() => {
-                    alert(`Заявление №${randomId} зарегистрировано и отправлено в комиссию на почту!`);
-                    location.reload();
-                })
-                .catch(() => {
-                    alert(`Заявление №${randomId} сохранено в реестре, но произошла ошибка отправки письма.`);
-                    location.reload();
-                });
-            } else {
-                alert(`Заявление №${randomId} зарегистрировано!`);
-                location.reload();
-            }
-        }
-
         }
     </script>
 </body>
