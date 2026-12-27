@@ -741,9 +741,9 @@ const olympiadsData = {
 
 };
  // Вставьте сюда ваш ключ с web3forms.com (если используете отправку на почту)
-const MY_KEY = "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА";
+const MY_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
 
-    if (MY_KEY && MY_KEY !== "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА") {
+    if (MY_KEY && MY_KEY !== "37ac198c-b79b-4c0b-9604-e0bc039a8c1f") {
         const endpoint = "https://" + "api." + "web3forms.com" + "/submit";
         fetch(endpoint, {
             method: "POST",
