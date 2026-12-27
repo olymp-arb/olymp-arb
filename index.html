@@ -8,21 +8,27 @@
     <link rel="icon" type="logo.jpeg" href="logo.jpeg">
 </head>
 <body>
-    <header>
-        <div class="container nav-container">
+        <header>
+        <div class="container header-content">
             <a href="index.html" class="logo">
-                <img src="logo.jpeg" alt="Лого" class="logo-img">
-                <div>ОЛИМП<span>АРБ</span></div>
+                <img src="logo.jpeg" alt="ОлимпСтарт" class="logo-img">
+                <span>ОлимпАрб</span>
             </a>
-            <nav>
-                <a href="index.html" class="active">Олимпиады</a>
+
+            <!-- Кнопка меню для телефонов -->
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+                ☰ Меню
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html class="active" ">Олимпиады</a>
                 <a href="results.html">Результаты</a>
                 <a href="diploma.html">Диплом</a>
                 <a href="appeal.html">Апелляция</a>
-                <a href="index.html#catalog" class="btn-small">Участвовать</a>
             </nav>
         </div>
     </header>
+
 
     <section class="hero">
         <div class="container">
