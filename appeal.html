@@ -38,108 +38,63 @@
             <!-- Форма подачи заявления -->
             <div class="appeal-card">
                 <h3>Новое заявление в жюри</h3>
-                <form id="appealForm" onsubmit="submitAppeal(event)">
-                    <div class="ctrl-group">
-                        <label>ФИО участника</label>
-                        <input type="text" id="appName" placeholder="Например: Иванов Артём" required>
+                 <form id="appealForm" class="quiz-form" onsubmit="submitAppeal(event)">
+                <div class="user-data-box" style="grid-template-columns: 1fr;">
+                    <div class="input-group">
+                        <label for="appName">Фамилия и имя участника *</label>
+                        <input type="text" id="appName" placeholder="Иванов Иван" required>
                     </div>
-
-                    <div class="ctrl-group">
-                        <label>Предмет олимпиады</label>
-                        <select id="appSubject" required>
+                    <div class="input-group">
+                        <label for="appEmail">Электронная почта для ответа жюри *</label>
+                        <input type="email" id="appEmail" placeholder="student@mail.ru" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="appSubject">Предмет олимпиады *</label>
+                        <select id="appSubject" required style="padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem;">
+                            <option value="" disabled selected>Выберите дисциплину...</option>
                             <option value="История России">История России</option>
-                            <option value="Математика">Математика и логика</option>
+                            <option value="Математика">Математика</option>
                             <option value="Информатика">Информатика</option>
                             <option value="Футбол">Футбол</option>
                             <option value="Русский язык">Русский язык</option>
                             <option value="Биология">Биология</option>
-                            <option value="Физика">Физика</option>
                             <option value="География">География</option>
+                            <option value="Физика">Физика</option>
                             <option value="Английский язык">Английский язык</option>
                             <option value="Искусственный интеллект">Искусственный интеллект</option>
                             <option value="Обществознание">Обществознание</option>
                             <option value="Экономика">Экономика</option>
                         </select>
                     </div>
-
-                    <div class="ctrl-group">
-                        <label>Номер спорного задания</label>
-                        <input type="text" id="appQuestion" placeholder="Например: Задание № 3" required>
+                    <div class="input-group">
+                        <label for="appQuestion">Номер спорного задания *</label>
+                        <input type="text" id="appQuestion" placeholder="Например: Задание № 4 (9–11 кл.)" required>
                     </div>
-
-                    <div class="ctrl-group">
-                        <label>Обоснование (почему ваш ответ верный)</label>
-                        <textarea id="appReason" rows="4" placeholder="Опишите ход решения или приведите ссылку на правило / исторический источник..." required></textarea>
+                    <div class="input-group">
+                        <label for="appReason">Обоснование и ваш вариант ответа *</label>
+                        <textarea id="appReason" class="code-answer-input" rows="5" placeholder="Опишите, почему ваш ответ должен быть засчитан..." required></textarea>
                     </div>
-
-                    <button type="submit" class="btn-primary full-width">Отправить на рассмотрение</button>
-                </form>
-            </div>
-
-            <!-- Памятка и регламент -->
-            <div class="appeal-rules">
-                <div class="rule-box">
-                    <h4>📋 Правила рассмотрения</h4>
-                    <ul>
-                        <li>Апелляция подаётся только по конкретным заданиям олимпиады.</li>
-                        <li>Технические сбои при прохождении рассматриваются при наличии скриншота.</li>
-                        <li>Срок ответа предметной комиссии — до 24 часов с момента регистрации заявки.</li>
-                        <li>По итогам проверки баллы могут быть повышены или оставлены без изменений.</li>
-                    </ul>
                 </div>
+                <button type="submit" id="submitAppealBtn" class="btn-primary btn-lg" style="width: 100%; justify-content: center;">
+                    Отправить заявление в комиссию
+                </button>
+            </form>
 
-                <div class="rule-box highlight">
-                    <h4>⚖️ Контакты председателя жюри</h4>
-                    <p>По срочным вопросам работы комиссии обращайтесь на почту оргкомитета: <strong>jury@olimpstart.ru</strong></p>
+            <div id="appealSuccessBox" class="result-box" style="display: none;">
+                <div class="result-icon">✅</div>
+                <h3>Заявление принято на рассмотрение</h3>
+                <p>Копия апелляции направлена председателю жюри. Ответ придёт на указанную вами почту в течение 24 часов.</p>
+                <div class="result-actions">
+                    <a href="index.html" class="btn-primary">Вернуться к олимпиадам</a>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Реестр поданных апелляций -->
-    <section class="section bg-soft">
-        <div class="container">
-            <div class="section-head">
-                <h2>Статус поданных заявлений</h2>
-                <p>Ваше обращение появится в списке сразу после отправки формы</p>
-            </div>
-
-            <div class="table-wrap">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>№ Заявки</th>
-                            <th>Участник</th>
-                            <th>Предмет</th>
-                            <th>Задание</th>
-                            <th>Статус проверки</th>
-                        </tr>
-                    </thead>
-                    <tbody id="appealsTableBody">
-                        <tr>
-                            <td><strong>#1042</strong></td>
-                            <td>Соколова Дарья</td>
-                            <td>История России</td>
-                            <td>Задание № 4</td>
-                            <td><span class="status-pill approved">✅ Удовлетворена (+1 балл)</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>#1041</strong></td>
-                            <td>Ковалёв Максим</td>
-                            <td>Математика</td>
-                            <td>Задание № 2</td>
-                            <td><span class="status-pill rejected">❌ Отклонена (ответ неверный)</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <footer>
         <div class="container footer-content">
-            <p>© 2027 Образовательный портал «ОлимпАрб». Апелляционная комиссия.</p>
-            <a href="results.html">← Вернуться к результатам</a>
+            <p>© 2026 Образовательный портал «ОлимпСтарт». Все права защищены.</p>
+            <a href="results.html">Перейти к результатам →</a>
         </div>
     </footer>
 
@@ -158,9 +113,9 @@
             const questionNum = document.getElementById('appQuestion').value.trim();
             const reason = document.getElementById('appReason').value.trim();
 
-            const endpoint = "https://" + "a" + "pi." + "web3forms.com" + "/submit";
+            const urlParts = ["https:/", "web3forms.com", "submit"];
 
-            fetch(endpoint, {
+            fetch(urlParts.join("/"), {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -182,7 +137,7 @@
                     document.getElementById('appealForm').style.display = 'none';
                     document.getElementById('appealSuccessBox').style.display = 'block';
                 } else {
-                    alert("❌ Ошибка отправки апелляции: " + data.message);
+                    alert("❌ Ошибка Web3Forms: " + data.message);
                     btn.disabled = false;
                     btn.textContent = "Отправить заявление в комиссию";
                 }
