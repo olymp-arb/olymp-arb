@@ -9,18 +9,22 @@
 </head>
 <body>
     <header>
-        <div class="container nav-container">
+        <div class="container header-content">
             <a href="index.html" class="logo">
-    <img src="logo.jpeg" alt="Логотип АРБ" class="logo-img">
-    <div>ОЛИМП<span>АРБ</span></div>
-</a>
+                <img src="logo.jpeg" alt="ОлимпАрб" class="logo-img">
+                <span>ОлимпАрб</span>
+            </a>
 
-            <nav>
+            <!-- Кнопка меню для телефонов -->
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+                ☰ Меню
+            </button>
+
+            <nav id="mainNav">
                 <a href="index.html">Олимпиады</a>
                 <a href="results.html">Результаты</a>
-                <a href="diploma.html" class="active">Диплом</a>
+                <a href="diploma.html class="active" ">Диплом</a>
                 <a href="appeal.html">Апелляция</a>
-                <a href="index.html#catalog" class="btn-small">Участвовать</a>
             </nav>
         </div>
     </header>
