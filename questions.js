@@ -1,8 +1,6 @@
 function flag(code) {
     return '<img src="https://flagcdn.com' + code + '.png" style="width:90px; margin-top:8px; border-radius:6px; border:1px solid #cbd5e1;">';
 }
-
-
 const olympiadsData = {
     history: {
         subject: "История России", tag: "blue",
