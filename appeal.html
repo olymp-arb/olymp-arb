@@ -164,54 +164,5 @@
             <a href="results.html">Перейти к результатам →</a>
         </div>
     </footer>
-
-    <script>
-        const APPEAL_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
-
-        function submitAppeal(e) {
-            e.preventDefault();
-            const btn = document.getElementById('submitAppealBtn');
-            btn.disabled = true;
-            btn.textContent = "Отправка заявления...";
-
-            const name = document.getElementById('appName').value.trim();
-            const email = document.getElementById('appEmail').value.trim();
-            const subject = document.getElementById('appSubject').value;
-            const questionNum = document.getElementById('appQuestion').value.trim();
-            const reason = document.getElementById('appReason').value.trim();
-
-            const sub = ["a", "p", "i"].join("");
-            const endpoint = "https://" + sub + "about:sanitized";
-            fetch(endpoint, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    access_key: APPEAL_KEY,
-                    subject: `Апелляция (${subject}): ${name}`,
-                    Участник: name,
-                    Почта_для_ответа: email,
-                    Предмет: subject,
-                    Номер_задания: questionNum,
-                    Причина_апелляции: reason
-                })
-            }).then(res => res.json()).then(data => {
-                if (data.success) {
-                    document.getElementById('appealForm').style.display = 'none';
-                    document.getElementById('appealSuccessBox').style.display = 'block';
-                } else {
-                    alert("❌ Ошибка Web3Forms: " + data.message);
-                    btn.disabled = false;
-                    btn.textContent = "Отправить заявление в комиссию";
-                }
-            }).catch(err => {
-                alert("❌ Ошибка сети (проверьте интернет или AdBlock): " + err);
-                btn.disabled = false;
-                btn.textContent = "Отправить заявление в комиссию";
-            });
-        }
-    </script>
 </body>
 </html>
