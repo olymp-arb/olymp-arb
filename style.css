@@ -980,79 +980,104 @@ footer {
     border-color: var(--primary, #2563eb);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
-/* --- Мобильное меню (бургер) --- */
+/* --- Современное мобильное меню --- */
 .menu-toggle {
     display: none;
-    background: #eef2ff;
-    color: var(--primary, #2563eb);
-    border: 1px solid #c7d2fe;
-    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
     padding: 8px 14px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.menu-toggle:active {
+    transform: scale(0.96);
+    background: #e2e8f0;
 }
 
 @media (max-width: 768px) {
-    .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
     }
 
     .header-content {
-        flex-wrap: wrap;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        position: relative;
     }
 
-    header nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        background: #ffffff;
-        border-top: 1px solid #e2e8f0;
-        padding: 12px 0;
-        margin-top: 12px;
-        gap: 8px;
+    .logo {
+        flex-shrink: 0;
     }
 
-    header nav.nav-open {
-        display: flex;
-    }
-
-    header nav a {
-        padding: 10px 14px;
-        border-radius: 8px;
-        width: 100%;
-    }
-
-    header nav a:hover {
-        background: #f1f5f9;
-    }
-}
-@media (max-width: 768px) {
     .menu-toggle {
         display: inline-flex !important;
-        align-items: center;
-        gap: 6px;
     }
 
-    .header-content {
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-    }
-
+    /* Плавающая выпадающая карточка поверх экрана */
     header nav {
         display: none !important;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
         flex-direction: column !important;
-        width: 100% !important;
         background: #ffffff;
-        border-top: 1px solid #e2e8f0;
-        padding: 12px 0;
-        margin-top: 12px;
-        gap: 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
+        gap: 6px;
+        z-index: 1001;
+        animation: menuFadeIn 0.2s ease-out;
     }
 
     header nav.nav-open {
         display: flex !important;
+    }
+
+    header nav a {
+        display: flex !important;
+        align-items: center;
+        width: 100% !important;
+        padding: 13px 16px !important;
+        border-radius: 11px !important;
+        font-size: 1.05rem !important;
+        font-weight: 600 !important;
+        color: #1e293b !important;
+        background: #f8fafc;
+        border: 1px solid transparent;
+        box-sizing: border-box;
+        transition: 0.15s;
+    }
+
+    header nav a:hover,
+    header nav a.active {
+        background: #eef2ff !important;
+        color: var(--primary, #2563eb) !important;
+        border-color: #c7d2fe;
+    }
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
