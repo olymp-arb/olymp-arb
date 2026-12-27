@@ -741,18 +741,38 @@ const olympiadsData = {
 
 };
  // Вставьте сюда ваш ключ с web3forms.com (если используете отправку на почту)
-const WEB3FORMS_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
+const MY_KEY = "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА";
 
-const cardsGrid = document.getElementById('cardsGrid');
-const levelNames = [
-    { id: "1-4", label: "1–4 кл." },
-    { id: "5-6", label: "5–6 кл." },
-    { id: "7-8", label: "7–8 кл." },
-    { id: "9-11", label: "9–11 кл." },
-    { id: "vuz", label: "ВУЗ" },
-    { id: "adult", label: "🦉 ЧГК (18+)" }
-];
-
+    if (MY_KEY && MY_KEY !== "ВПИШИТЕ_СЮДА_ВАШ_КЛЮЧ_ИЗ_ПИСЬМА") {
+        const endpoint = "https://" + "web3forms.com" + "/" + "submit";
+        fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                access_key: MY_KEY,
+                subject: `Олимпиада (${fullSubject}): ${name} — ${scoreStr}`,
+                Участник: name,
+                Школа: school,
+                Предмет: fullSubject,
+                Результат: `${scoreStr} | ${awardStatus}`,
+                Бланк: reportLines.join('\n')
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert("✅ Бланк ответов успешно отправлен на почту жюри!");
+            } else {
+                alert("❌ Ошибка Web3Forms: " + data.message);
+            }
+        })
+        .catch(err => {
+            alert("❌ Запрос заблокирован браузером (проверьте AdBlock или интернет): " + err);
+        });
+    }
 Object.keys(olympiadsData).forEach(key => {
     const item = olympiadsData[key];
     const buttonsHTML = levelNames
