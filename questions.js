@@ -912,10 +912,16 @@ function finishQuiz() {
     });
 
     const scoreStr = `${autoScore} / ${autoTotal}`;
+    const percent = (autoScore / autoTotal) * 100;
     let awardStatus = "Участник";
-    if (autoScore === autoTotal) awardStatus = "🥇 Победитель (Диплом I степени)";
-    else if (autoScore >= autoTotal - 1) awardStatus = "🥈 Призёр (Диплом II степени)";
-    else if (autoScore >= Math.ceil(autoTotal / 2)) awardStatus = "🥉 Призёр (Диплом III степени)";
+
+    if (percent >= 80) {
+        awardStatus = "🥇 Победитель (Диплом I степени)";
+    } else if (percent >= 65) {
+        awardStatus = "🥈 Призёр (Диплом II степени)";
+    } else if (percent >= 50) {
+        awardStatus = "🥉 Призёр (Диплом III степени)";
+    }
 
     const saved = JSON.parse(localStorage.getItem('olymp_results') || '[]');
     saved.unshift({ name, school, subject: fullSubject, score: scoreStr, status: awardStatus, details });
