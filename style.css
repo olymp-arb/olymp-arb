@@ -1,0 +1,929 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #4f46e5;       /* Насыщенный индиго */
+    --primary-dark: #4338ca;
+    --bg-main: #ffffff;
+    --bg-soft: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary);
+}
+
+/* Кнопки */
+.btn-primary, .btn-secondary, .btn-small {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.2s;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    padding: 13px 26px;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    padding: 13px 26px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-small {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Главный экран */
+.hero {
+    padding: 75px 0;
+    background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 60%, #fdf4ff 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 740px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    line-height: 1.18;
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Секции */
+.section {
+    padding: 70px 0;
+}
+
+.bg-soft {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-head h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.section-head p {
+    color: var(--text-muted);
+}
+
+/* Карточки олимпиад */
+.olymp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.olymp-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    transition: 0.2s;
+}
+
+.olymp-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.o-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.tag.blue { background: #dbeafe; color: #1d4ed8; }
+.tag.green { background: #dcfce7; color: #15803d; }
+.tag.purple { background: #f3e8ff; color: #7e22ce; }
+
+.grade {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.olymp-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.olymp-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.o-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding-top: 14px;
+    margin-bottom: 18px;
+    border-top: 1px solid var(--border);
+}
+
+/* Окно прохождения теста */
+.quiz-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 36px;
+    max-width: 820px;
+    margin: 0 auto;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.participant-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.participant-inputs input {
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.q-item h4 {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.15s;
+}
+
+.option-label:hover {
+    background: var(--bg-soft);
+    border-color: var(--primary);
+}
+
+.result-banner {
+    text-align: center;
+    padding: 28px;
+    background: #eef2ff;
+    border-radius: 14px;
+}
+
+.result-banner h3 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* Вторая страница: таблица и победители */
+.page-header {
+    padding: 55px 0;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.results-table th, .results-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.results-table th {
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.new-result-row {
+    background: #eef2ff;
+}
+
+.new-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+}
+
+.winners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+
+.winner-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+}
+
+.medal {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.w-year {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.winner-card h3 {
+    margin-bottom: 4px;
+    font-size: 1.25rem;
+}
+
+.w-school {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.w-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* Подвал */
+footer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-content a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .hero h1 { font-size: 2rem; }
+    .participant-inputs, .options-grid { grid-template-columns: 1fr; }
+}
+.tag.orange { background: #ffedd5; color: #c2410c; }
+.tag.red { background: #fee2e2; color: #b91c1c; }
+.tag.teal { background: #ccfbf1; color: #0f766e; }
+/* --- Стили для страницы диплома (diploma.html) --- */
+.diploma-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.diploma-controls {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.diploma-controls h3 {
+    margin-bottom: 6px;
+    font-size: 1.3rem;
+}
+
+.ctrl-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.ctrl-group {
+    margin-bottom: 16px;
+}
+
+.ctrl-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.ctrl-group input, .ctrl-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: var(--bg-soft);
+}
+
+.ctrl-group input:focus, .ctrl-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+.diploma-preview-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+#diplomaCanvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 850px) {
+    .diploma-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Стили для страницы апелляции (appeal.html) --- */
+.appeal-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.appeal-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.appeal-card h3 {
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+}
+
+.ctrl-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: var(--bg-soft);
+    resize: vertical;
+}
+
+.ctrl-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+.appeal-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rule-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.rule-box.highlight {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+.rule-box h4 {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.rule-box ul {
+    padding-left: 20px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.rule-box li {
+    margin-bottom: 8px;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.status-pill.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-pill.approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-pill.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+@media (max-width: 850px) {
+    .appeal-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Модальное окно просмотра ответов для жюри --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ans-item {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 0.94rem;
+}
+
+.ans-item.ans-correct {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.ans-item.ans-wrong {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.ans-q {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.right-ans {
+    margin-top: 4px;
+    color: #15803d;
+    font-size: 0.88rem;
+}
+/* --- Улучшенное оформление вопросов и полей ввода --- */
+.q-item {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.q-item:hover {
+    border-color: #cbd5e1;
+}
+
+.q-item h4 {
+    margin-bottom: 14px;
+    font-size: 1.08rem;
+    color: var(--text-dark);
+    line-height: 1.45;
+}
+
+/* Поле для короткого текстового ответа (Русский, Математика) */
+.text-answer-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.text-answer-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+/* Поле-редактор для написания кода (Информатика) */
+.code-answer-input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid #1e293b;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: "Fira Code", "Consolas", "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    tab-size: 4;
+    resize: vertical;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+}
+
+.code-answer-input::placeholder {
+    color: #64748b;
+}
+
+.code-answer-input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+}
+
+/* --- Красивое отображение ответов и кода в бланке жюри (results.html) --- */
+.ans-item {
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.ans-item.ans-correct {
+    background: #f0fdf4;
+    border-left: 5px solid #22c55e;
+    border-color: #bbf7d0;
+}
+
+.ans-item.ans-wrong {
+    background: #fef2f2;
+    border-left: 5px solid #ef4444;
+    border-color: #fecaca;
+}
+
+.ans-q {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.ans-user {
+    color: #334155;
+}
+
+/* Блок для красивого вывода кода внутри модального окна */
+.ans-user strong {
+    display: inline-block;
+    margin-top: 4px;
+    white-space: pre-wrap; /* Сохраняет переносы строк и пробелы в коде ученика */
+    font-family: inherit;
+}
+
+.right-ans {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(239, 68, 68, 0.3);
+    color: #15803d;
+    font-size: 0.9rem;
+}
+/* --- Стили для логотипа с картинкой --- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+/* --- Панель выбора классов и ВУЗа --- */
+.grade-filter {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.grade-select-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 14px;
+    margin-bottom: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.grade-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.g-btn {
+    flex: 1 1 30%;
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-soft);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.g-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.g-btn.active-pill {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.g-btn.dimmed-pill {
+    opacity: 0.4;
+}
+.tag.emerald { background: #d1fae5; color: #047857; }
+.tag.indigo { background: #e0e7ff; color: #3730a3; }
+/* --- Стили таймера обратного отсчёта --- */
+.timer-box {
+    background: #eef2ff;
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums; /* Чтобы цифры не дёргались при смене секунд */
+    transition: 0.3s;
+}
+
+.timer-box.timer-warning {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fca5a5;
+    animation: pulseTimer 1s infinite;
+}
+
+@keyframes pulseTimer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+.tag.sky { background: #e0f2fe; color: #0369a1; }
+.tag.violet { background: #ede9fe; color: #5b21b6; }
+.tag.rose { background: #ffe4e6; color: #be123c; }
+.tag.amber { background: #fef3c7; color: #b45309; }

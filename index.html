@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОлимпАрб | Онлайн-олимпиады (1–11 кл. и ВУЗ)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="logo.jpeg" href="logo.jpeg">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.jpeg" alt="Лого" class="logo-img">
+                <div>ОЛИМП<span>АРБ</span></div>
+            </a>
+            <nav>
+                <a href="index.html" class="active">Олимпиады</a>
+                <a href="results.html">Результаты</a>
+                <a href="diploma.html">Диплом</a>
+                <a href="appeal.html">Апелляция</a>
+                <a href="index.html#catalog" class="btn-small">Участвовать</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Открытый сезон 2026 / 2027 • 1–11 классы и ВУЗы</span>
+                <h1>Онлайн-олимпиады для школьников и студентов</h1>
+                <p>Выбирайте предмет и уровень подготовки, решайте задачи без регистрации и скачивайте электронный диплом. Надеюсь на вашу честность</p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn-primary">Выбрать олимпиаду</a>
+                    <a href="results.html" class="btn-secondary">Таблица результатов</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Выберите предмет и уровень сложности</h2>
+                <p>Нажмите на свой класс или ступень «ВУЗ», чтобы открыть задания. <h5>Студенты СПО выбирают 9-11 кл.</h5></p>
+                <div class="grade-filter" id="gradeFilter">
+                    <button type="button" class="btn-primary btn-sm" onclick="highlightGrade('all', this)">Все уровни</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('1-4', this)">1–4 кл.</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('5-6', this)">5–6 кл.</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('7-8', this)">7–8 кл.</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('9-11', this)">9–11 кл.</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('vuz', this)">ВУЗ</button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="highlightGrade('adult', this)">🦉 Что? Где? Когда? для всех возрастов</button>
+                </div>
+                <div class="olymp-grid" id="cardsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quizSection" class="section bg-soft" style="display: none;">
+        <div class="container">
+            <div class="quiz-box">
+                <div class="quiz-header">
+    <div>
+        <span class="badge" id="quizSubjectBadge">Предмет</span>
+        <h2 id="quizTitle">Название олимпиады</h2>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <div id="timerBox" class="timer-box">⏱️ 20:00</div>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeQuiz()">✕ Закрыть</button>
+    </div>
+</div>
+
+
+                <form id="quizForm" onsubmit="submitQuiz(event)">
+                    <div class="participant-inputs">
+                        <input type="text" id="userName" placeholder="Ваше ФИО (например, Иванов Артём)" required>
+                        <input type="text" id="userSchool" placeholder="Школа и класс / ВУЗ и курс" required>
+                    </div>
+                    <div id="questionsContainer" class="questions-list"></div>
+                    <button type="submit" class="btn-primary full-width">Завершить и узнать результат</button>
+                </form>
+
+                <div id="quizResultBox" class="result-banner" style="display: none;">
+                    <h3 id="resultScore">Ваш результат</h3>
+                    <p id="resultStatus">Статус участника</p>
+                    <div class="hero-buttons" style="justify-content: center; margin-top: 20px;">
+                        <a href="diploma.html" class="btn-primary">🎓 Скачать диплом</a>
+                        <a href="results.html" class="btn-secondary">Таблица результатов →</a>
+                        <button type="button" class="btn-secondary" onclick="closeQuiz()">Выбрать другую олимпиаду</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2027 Образовательный портал «ОлимпАрб». Все права защищены.</p>
+            <a href="results.html">Перейти к результатам и победителям →</a>
+        </div>
+    </footer>
+
+    <script src="questions.js"></script>
+</body>
+</html>
+

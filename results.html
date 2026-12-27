@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты и победители | ОлимпАрб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.jpeg">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+    <img src="logo.jpeg" alt="Логотип АРБ" class="logo-img">
+    <div>ОЛИМП<span>АРБ</span></div>
+</a>
+
+            <nav>
+    <a href="index.html">Олимпиады</a>
+    <a href="results.html">Результаты</a>
+    <a href="diploma.html">Диплом</a>
+    <a href="appeal.html">Апелляция</a>
+    <a href="index.html#catalog" class="btn-small">Участвовать</a>
+</nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="badge">Итоги сезона 2026 / 2027 и архив</span>
+            <h1>Результаты олимпиад и зал победителей</h1>
+            <p>Здесь публикуются актуальные протоколы участников текущего этапа и лучшие результаты победителей прошлых сезонов.</p>
+        </div>
+    </section>
+
+    <!-- Таблица текущих результатов (сюда попадают и те, кто только что прошёл тест на главной) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Протокол текущего сезона</h2> <button class="btn-secondary btn-sm" onclick="localStorage.removeItem('olymp_results'); location.reload();">
+    Очистить новые результаты
+</button>
+
+                <p>Результаты обновляются автоматически сразу после завершения олимпиады</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Участник</th>
+                            <th>Школа и класс</th>
+                            <th>Предмет</th>
+                            <th>Баллы</th>
+                            <th>Статус</th>
+                            <th>Бланк</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-soft">
+        <div class="container">
+            <div class="section-head">
+                <h2>Абсолютные победители прошлых олимпиад</h2>
+                <p>Ученики, набравшие максимальный балл в финальных этапах 2024–2026 годов</p>
+            </div>
+
+            <div class="winners-grid">
+                <div class="winner-card">
+                    <div class="medal">🏆</div>
+                    <span class="w-year">Сезон 2025 / 2026</span>
+                    <h3>Подмогильная Елизавета</h3>
+                    <p class="w-school">МАОУ СОШ № 103, г. Краснодар</p>
+                    <p class="w-desc">Абсолютный победитель олимпиады по истории и праву (100 из 100 баллов на финальном туре).</p>
+                </div>
+
+                <div class="winner-card">
+                    <div class="medal">🏆</div>
+                    <span class="w-year">Сезон 2025 / 2026</span>
+                    <h3>Громов Артемий</h3>
+                    <p class="w-school">Физико-математический лицей № 90</p>
+                    <p class="w-desc">Победитель межрегиональной олимпиады по математике и программированию на Python.</p>
+                </div>
+
+                <div class="winner-card">
+                    <div class="medal">🏆</div>
+                    <span class="w-year">Сезон 2024 / 2025</span>
+                    <h3>Белова Анастасия</h3>
+                    <p class="w-school">Гимназия № 88, г. Краснодар</p>
+                    <p class="w-desc">Двукратный победитель гуманитарного цикла олимпиад (история, обществознание, литература).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2027 Образовательный портал «ОлимпАрб». Все права защищены.</p>
+            <a href="index.html">← Вернуться к выбору олимпиад</a>
+        </div>
+    </footer>
+
+    <div id="answersModal" class="modal-overlay" style="display: none;" onclick="if(event.target===this) closeAnswers()">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div>
+                <span class="badge" id="modalSubject">Предмет</span>
+                <h3 id="modalStudentName">Бланк ответов участника</h3>
+            </div>
+            <button class="btn-secondary btn-sm" onclick="closeAnswers()">✕ Закрыть</button>
+        </div>
+        <div id="modalBody" class="modal-body">
+            <!-- Сюда подгружаются ответы -->
+        </div>
+    </div>
+</div>
+
+<script>
+    let allSavedResults = [];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const tbody = document.getElementById('resultsTableBody');
+        allSavedResults = JSON.parse(localStorage.getItem('olymp_results') || '[]');
+
+        allSavedResults.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            tr.className = 'new-result-row';
+            tr.innerHTML = `
+                <td><strong>${item.name}</strong> <span class="new-badge">Новый</span></td>
+                <td>${item.school}</td>
+                <td>${item.subject}</td>
+                <td><strong>${item.score}</strong></td>
+                <td>${item.status}</td>
+                <td>
+                    <button class="btn-primary btn-sm" onclick="openAnswers(${index})">📄 Ответы</button>
+                </td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+        });
+    });
+
+    function openAnswers(index) {
+        const item = allSavedResults[index];
+        if (!item || !item.details) {
+            alert("Для этой записи детальный бланк ответов не сохранился.");
+            return;
+        }
+
+        document.getElementById('modalSubject').textContent = `${item.subject} • ${item.score}`;
+        document.getElementById('modalStudentName').textContent = `Работа: ${item.name} (${item.school})`;
+
+        const body = document.getElementById('modalBody');
+        body.innerHTML = '';
+
+        item.details.forEach((d, i) => {
+            const stateClass = d.isCorrect ? 'ans-correct' : 'ans-wrong';
+            const icon = d.isCorrect ? '✅' : '❌';
+            const rightHint = d.isCorrect ? '' : `<div class="right-ans">Правильный ответ: <strong>${d.correctAnswer}</strong></div>`;
+
+            body.innerHTML += `
+                <div class="ans-item ${stateClass}">
+                    <div class="ans-q">${i + 1}. ${d.question}</div>
+                    <div class="ans-user">${icon} Ответ участника: <strong>${d.userAnswer}</strong></div>
+                    ${rightHint}
+                </div>
+            `;
+        });
+
+        document.getElementById('answersModal').style.display = 'flex';
+    }
+
+    function closeAnswers() {
+        document.getElementById('answersModal').style.display = 'none';
+    }
+</script>
+    </script>
+</body>
+</html>
