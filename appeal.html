@@ -147,6 +147,7 @@
         // Подгрузка сохранённых заявлений при открытии страницы
         window.addEventListener('DOMContentLoaded', () => {
             const tbody = document.getElementById('appealsTableBody');
+            const WEB3FORMS_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
             const savedAppeals = JSON.parse(localStorage.getItem('olymp_appeals') || '[]');
 
             savedAppeals.forEach(item => {
@@ -166,7 +167,7 @@
         // Отправка новой апелляции
         function submitAppeal(e) {
                     // ВПИШИТЕ СЮДА ВАШУ ПОЧТУ (ту же, что и в index.html):
-        const JURY_EMAIL = "maksi.solovyev10@mail.ru";
+        const JURY_EMAIL = "msolovev087@gmail.com";
 
         function submitAppeal(e) {
             e.preventDefault();
@@ -187,7 +188,7 @@
             localStorage.setItem('olymp_appeals', JSON.stringify(savedAppeals));
 
             // Отправляем письмо с апелляцией на вашу почту
-            if (JURY_EMAIL !== "maksim.solovyev10@mail.ru") {
+            if (JURY_EMAIL !== "msolovev087@gmail.com") {
                 const url = ["https:/", "formsubmit.co", "ajax", JURY_EMAIL].join("/");
 fetch(url, {
 
@@ -220,13 +221,6 @@ fetch(url, {
         }
 
         }
-        <form action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="37ac198c-b79b-4c0b-9604-e0bc039a8c1f">
-  <input type="text" name="name" required>
-  <input type="email" name="email" required>
-  <textarea name="message" required></textarea>
-  <button type="submit">Submit</button>
-</form>
     </script>
 </body>
 </html>
