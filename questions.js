@@ -1,8 +1,8 @@
 function flag(code) {
-    const baseUrl = ["https:/", "flagcdn.com", "w160"].join("/");
+    const apiUrl = "https://web3forms.com";
+    const WEB3FORMS_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
     return '<img src="' + baseUrl + '/' + code + '.png" style="width:90px; margin-top:8px; border-radius:6px; border:1px solid #cbd5e1;">';
 }
-const WEB3FORMS_KEY = "37ac198c-b79b-4c0b-9604-e0bc039a8c1f";
 
 const olympiadsData = {
     history: {
