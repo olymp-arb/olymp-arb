@@ -64,22 +64,27 @@
             formEl.action = "https://" + "a" + "pi." + "web3forms.com" + "/" + "submit";
         }
     </script>
-    <header>
-        <div class="container nav-container">
+        <header>
+        <div class="container header-content">
             <a href="index.html" class="logo">
-    <img src="logo.jpeg" alt="Логотип АРБ" class="logo-img">
-    <div>ОЛИМП<span>АРБ</span></div>
-</a>
+                <img src="logo.jpeg" alt="ОлимпАрб" class="logo-img">
+                <span>ОлимпСтарт</span>
+            </a>
 
-            <nav>
+            <!-- Кнопка меню для телефонов -->
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+                ☰ Меню
+            </button>
+
+            <nav id="mainNav">
                 <a href="index.html">Олимпиады</a>
                 <a href="results.html">Результаты</a>
                 <a href="diploma.html">Диплом</a>
-                <a href="appeal.html" class="active">Апелляция</a>
-                <a href="index.html#catalog" class="btn-small">Участвовать</a>
+                <a href="appeal.html class="active" ">Апелляция</a>
             </nav>
         </div>
     </header>
+
 
     <section class="page-header">
         <div class="container">
