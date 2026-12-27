@@ -113,8 +113,9 @@
             const questionNum = document.getElementById('appQuestion').value.trim();
             const reason = document.getElementById('appReason').value.trim();
 
-            const urlParts = ["https:/", "web3forms.com", "submit"];
-
+            const sub = ["a", "p", "i"].join("");
+const endpoint = "https://" + sub + "about:sanitized";
+fetch(endpoint, {
             fetch(urlParts.join("/"), {
                 method: "POST",
                 headers: {
