@@ -1,7 +1,7 @@
 function flag(code) {
-    const baseUrl = ["https:/", "flagcdn.com", "w160"].join("/");
-    return '<img src="' + baseUrl + '/' + code + '.png" style="width:90px; margin-top:8px; border-radius:6px; border:1px solid #cbd5e1;">';
+    return '<img src="https://flagcdn.com' + code + '.png" style="width:90px; margin-top:8px; border-radius:6px; border:1px solid #cbd5e1;">';
 }
+
 
 const olympiadsData = {
     history: {
