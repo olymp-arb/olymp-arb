@@ -88,47 +88,54 @@
             <!-- Форма подачи заявления -->
             <div class="appeal-card">
                 <h3>Новое заявление в жюри</h3>
-                <form id="appealForm" onsubmit="submitAppeal(event)">
-                    <div class="user-data-box" style="grid-template-columns: 1fr; margin-bottom: 16px;">
-                        <div class="input-group">
-                            <label for="appName">Фамилия и имя участника *</label>
-                            <input type="text" id="appName" placeholder="Иванов Иван" required>
-                        </div>
-                        <div class="input-group">
-                            <label for="appEmail">Номер для ответа *</label>
-                            <input type="email" id="appNumber" placeholder="+7-999-999-99-99" required>
-                        </div>
-                        <div class="input-group">
-                            <label for="appSubject">Предмет олимпиады *</label>
-                            <select id="appSubject" required style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #fff;">
-                                <option value="" disabled selected>Выберите дисциплину...</option>
-                                <option value="История России">История России</option>
-                                <option value="Математика">Математика</option>
-                                <option value="Информатика">Информатика</option>
-                                <option value="Футбол">Футбол</option>
-                                <option value="Русский язык">Русский язык</option>
-                                <option value="Биология">Биология</option>
-                                <option value="География">География</option>
-                                <option value="Физика">Физика</option>
-                                <option value="Английский язык">Английский язык</option>
-                                <option value="Искусственный интеллект">Искусственный интеллект</option>
-                                <option value="Обществознание">Обществознание</option>
-                                <option value="Экономика">Экономика</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label for="appQuestion">Номер спорного задания *</label>
-                            <input type="text" id="appQuestion" placeholder="Например: Задание № 4 (9–11 кл.)" required>
-                        </div>
-                        <div class="input-group">
-                            <label for="appReason">Обоснование и ваш вариант ответа *</label>
-                            <textarea id="appReason" class="code-answer-input" rows="5" placeholder="Опишите, почему ваш ответ должен быть засчитан..." required></textarea>
-                        </div>
+                            <form id="appealForm" action="https://web3forms.com" method="POST">
+                <!-- Ваш ключ доступа от Gmail -->
+                <input type="hidden" name="access_key" value="37ac198c-b79b-4c0b-9604-e0bc039a8c1f">
+                <input type="hidden" name="subject" value="Новое заявление на апелляцию — ОлимпСтарт">
+                <!-- Куда вернуть пользователя после успешной отправки (на страницу результатов) -->
+                <input type="hidden" name="redirect" value="https://web3forms.com">
+
+                <div class="user-data-box">
+                    <div class="input-group">
+                        <label for="appName">Фамилия и имя участника *</label>
+                        <input type="text" id="appName" name="Участник" placeholder="Иванов Иван" required>
                     </div>
-                    <button type="submit" id="submitAppealBtn" class="btn-primary btn-lg" style="width: 100%; justify-content: center;">
-                        Отправить заявление в комиссию
-                    </button>
-                </form>
+                    <div class="input-group">
+                        <label for="appEmail">Электронная почта для ответа жюри *</label>
+                        <input type="email" id="appEmail" name="Почта_для_ответа" placeholder="student@mail.ru" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="appSubject">Предмет олимпиады *</label>
+                        <select id="appSubject" name="Предмет" required>
+                            <option value="" disabled selected>Выберите дисциплину...</option>
+                            <option value="История России">История России</option>
+                            <option value="Математика">Математика</option>
+                            <option value="Информатика">Информатика</option>
+                            <option value="Футбол">Футбол</option>
+                            <option value="Русский язык">Русский язык</option>
+                            <option value="Биология">Биология</option>
+                            <option value="География">География</option>
+                            <option value="Физика">Физика</option>
+                            <option value="Английский язык">Английский язык</option>
+                            <option value="Искусственный интеллект">Искусственный интеллект</option>
+                            <option value="Обществознание">Обществознание</option>
+                            <option value="Экономика">Экономика</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="appQuestion">Номер спорного задания *</label>
+                        <input type="text" id="appQuestion" name="Номер_задания" placeholder="Например: Задание № 4 (9–11 кл.)" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="appReason">Обоснование и ваш вариант ответа *</label>
+                        <textarea id="appReason" name="Причина_апелляции" rows="5" placeholder="Опишите, почему ваш ответ должен быть засчитан..." required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-lg" style="width: 100%; justify-content: center;">
+                    Отправить заявление в комиссию
+                </button>
+            </form>
+
 
                 <div id="appealSuccessBox" class="result-box" style="display: none;">
                     <div class="result-icon">✅</div>
