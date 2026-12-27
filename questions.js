@@ -938,7 +938,7 @@ function finishQuiz() {
         })
         .then(res => res.json())
         .then(data => {
-            if (data.success) alert("✅ Бланк ответов успешно отправлен на ваш Gmail!");
+            if (data.success) alert("✅ Бланк ответов успешно отправлен жюри!");
             else alert("❌ Ошибка Web3Forms: " + data.message);
         })
         .catch(err => alert("❌ Блокировка сети или AdBlock: " + err));
