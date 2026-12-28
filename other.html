@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Олимпиада — Новости, Архив и Работы</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    /* Навигация */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    /* Новости */
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .news-date {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+    /* Фильтры и таблица */
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    select, input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button.action-btn {
+      padding: 10px 18px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    /* Просмотр работ */
+    .scan-preview {
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .scan-placeholder {
+      width: 100%;
+      max-width: 500px;
+      height: 280px;
+      margin: 16px auto;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <img src="logo.jpeg" alt="ОлимпСтарт" class="logo-img">
+                <span>ОлимпАрб</span>
+            </a>
+
+            <!-- Кнопка меню для телефонов -->
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+                ☰ Меню
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Олимпиады</a>
+                <a href="results.html">Результаты</a>
+                <a href="diploma.html">Диплом</a>
+                <a href="appeal.html">Апелляция</a>
+                <a href="other.html" class="active">Прочее</a>
+            </nav>
+        </div>
+    </header>
+
+<div class="container">
+  <h1>Информационный портал олимпиады</h1>
+
+  <!-- Вкладки -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('news', this)">Новости</button>
+    <button class="tab-btn" onclick="openTab('archive', this)">Старые результаты</button>
+    <button class="tab-btn" onclick="openTab('scans', this)">Просмотр бумажных работ</button>
+    <button class="tab-btn" onclick="openTab('docs', this)">Документы и регламент</button>
+  </div>
+
+  <!-- 1. НОВОСТИ -->
+  <div id="news" class="section active">
+    <div class="card">
+      <span class="badge">Итоги</span><span class="news-date">25 декабря 2026</span>
+      <h3>Опубликованы предварительные результаты и сканы работ</h3>
+      <p>Участники могут ознакомиться со своими баллами и скачать отсканированные бланки во вкладке «Просмотр бумажных работ». Подача апелляций открыта до 29 декабря.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Важно</span><span class="news-date">10 декабря 2026</span>
+      <h3>Памятка участнику очного этапа</h3>
+      <p>Не забудьте взять с собой паспорт (или свидетельство о рождении), справку из школы и две черные гелевые ручки.</p>
+    </div>
+  </div>
+
+  <!-- 2. СТАРЫЕ РЕЗУЛЬТАТЫ -->
+  <div id="archive" class="section">
+    <div class="filters">
+      <select id="yearFilter" onchange="filterResults()">
+        <option value="2025">2025/2026 учебный год</option>
+        <option value="2024">2024/2025 учебный год</option>
+      </select>
+      <select id="subjectFilter" onchange="filterResults()">
+        <option value="all">Все предметы</option>
+        <option value="history">История</option>
+        <option value="math">Математика</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ФИО / Шифр</th>
+          <th>Предмет</th>
+          <th>Класс</th>
+          <th>Баллы</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody">
+        <tr data-year="2025" data-subject="history">
+          <td>Иванов Алексей (ИСТ-104)</td>
+          <td>История</td>
+          <td>10</td>
+          <td>88 / 100</td>
+          <td>Победитель</td>
+        </tr>
+        <tr data-year="2025" data-subject="math">
+          <td>Смирнова Анна (МАТ-219)</td>
+          <td>Математика</td>
+          <td>11</td>
+          <td>74 / 100</td>
+          <td>Призер</td>
+        </tr>
+        <tr data-year="2024" data-subject="history">
+          <td>Петров Дмитрий (ИСТ-082)</td>
+          <td>История</td>
+          <td>9</td>
+          <td>81 / 100</td>
+          <td>Победитель</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. ПРОСМОТР БУМАЖНЫХ РАБОТ -->
+  <div id="scans" class="section">
+    <div class="card">
+      <h3>Найти скан работы по шифру</h3>
+      <p>Введите индивидуальный код с титульного листа (например, <b>ИСТ-104</b>):</p>
+      <div class="filters">
+        <input type="text" id="cipherInput" placeholder="Введите шифр работы...">
+        <button class="action-btn" onclick="findScan()">Показать скан</button>
+      </div>
+
+      <div id="scanResult" class="scan-preview" style="display: none;">
+        <h4 id="scanTitle">Работа: ИСТ-104</h4>
+        <p id="scanScore">Оценка жюри: <b>88 баллов</b> (Задания: 1 — 20/20, 2 — 18/20, 3 — 50/60)</p>
+        <div class="scan-placeholder">
+          [Здесь отображается PDF / JPG скан бланков участника]
+        </div>
+        <button class="action-btn" onclick="alert('Скачивание PDF-файла...')">Скачать скан (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ПРОЧЕЕ (ДОКУМЕНТЫ) -->
+  <div id="docs" class="section">
+    <div class="card">
+      <h3>Полезные материалы и документы</h3>
+      <ul>
+        <li><a href="#">Положение о проведении олимпиады (PDF)</a></li>
+        <li><a href="#">Задания и критерии оценивания прошлых лет (ZIP)</a></li>
+        <li><a href="#">Форма заявления на апелляцию (DOCX)</a></li>
+        <li><a href="#">Контакты оргкомитета и график работы жюри</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function filterResults() {
+    const year = document.getElementById('yearFilter').value;
+    const subject = document.getElementById('subjectFilter').value;
+    const rows = document.querySelectorAll('#resultsBody tr');
+
+    rows.forEach(row => {
+      const matchYear = row.dataset.year === year;
+      const matchSubj = subject === 'all' || row.dataset.subject === subject;
+      row.style.display = (matchYear && matchSubj) ? '' : 'none';
+    });
+  }
+
+  function findScan() {
+    const code = document.getElementById('cipherInput').value.trim().toUpperCase();
+    const box = document.getElementById('scanResult');
+    if (!code) {
+      alert('Введите шифр участника');
+      return;
+    }
+    document.getElementById('scanTitle').textContent = 'Скан работы по шифру: ' + code;
+    box.style.display = 'block';
+  }
+
+  filterResults();
+</script>
+ </script>
+        <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const btn = document.querySelector('.menu-toggle');
+            if (!nav) return;
+            nav.classList.toggle('nav-open');
+            if (btn) {
+                btn.textContent = nav.classList.contains('nav-open') ? '✕ Закрыть' : '☰ Меню';
+            }
+        }
+    </script>
+
+</body>
+</html>
